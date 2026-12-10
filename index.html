@@ -31,17 +31,26 @@ body { font-family: "Maad Thmanyah", "Thmanyah Sans 1.2", "Thmanyah Sans", Tahom
 .welcome-action{display:inline-flex;align-items:center;gap:12px;min-height:44px;margin-top:24px;padding:4px 20px;border-radius:9px;background:#142440;color:#fff;font-weight:700}
 .welcome-entry:hover .welcome-action{background:#254764}
 .welcome-entry:focus-visible{outline-color:#176980}
+
+.welcome-content{display:grid;justify-items:center}
+.welcome-audio-toggle{min-height:44px;padding:4px 16px;border:1px solid #d3e0ea;border-radius:9px;background:#fff;color:#142440;font:inherit;cursor:pointer}
+.welcome-audio-toggle:hover{background:#edf3f8}
+.welcome-audio-toggle:focus-visible{outline:3px solid #176980;outline-offset:4px}
 </style>
 <link rel="stylesheet" href="academy.css">
 </head>
 <body class="maad-entry">
 <header class="maad-site-nav"><div class="maad-nav-inner"><a class="brand" href="index.html">مَعَاد <small lang="en" dir="ltr">MA’AD</small></a><nav aria-label="التنقل الرئيسي"><a href="platform.html#tracks">فكرة معاد</a><a href="platform.html#progress">تقدّمي</a><a href="history.html">قرن في خدمة البيت الحرام</a><a class="maad-nav-primary" href="platform.html#programs">المسارات التدريبية</a></nav></div></header>
 <section class="welcome-cover" id="welcome-cover" aria-label="مَعَاد" hidden>
+  <div class="welcome-content">
   <a class="welcome-entry" href="#journey">
     <span class="welcome-mark">مَعَاد</span>
     <span class="welcome-latin" lang="en" dir="ltr">MA’AD</span>
     <span class="welcome-action">ابدأ الرحلة <span aria-hidden="true">←</span></span>
   </a>
+  <button type="button" id="welcome-audio-toggle" class="welcome-audio-toggle">تشغيل الأذان</button>
+  <audio id="welcome-audio" preload="none" src="assets/maad-opening-adhan.m4a"></audio>
+</div>
 </section>
 <main id="entry-content">
 <section class="opening" id="journey">
@@ -69,6 +78,16 @@ const cover = document.getElementById('welcome-cover');
 const content = document.getElementById('entry-content');
 const nav = document.querySelector('.maad-site-nav');
 const journey = document.getElementById('journey');
+const recording = document.getElementById('welcome-audio');
+const recordingToggle = document.getElementById('welcome-audio-toggle');
+function syncRecordingButton() {
+  recordingToggle.textContent = recording.paused ? 'تشغيل الأذان' : 'إيقاف الأذان مؤقتًا';
+}
+for (const event of ['play', 'pause', 'ended']) recording.addEventListener(event, syncRecordingButton);
+recordingToggle.addEventListener('click', () => {
+  if (recording.paused) recording.play().catch(syncRecordingButton);
+  else recording.pause();
+});
 const title = journey.querySelector('h1');
 title.tabIndex = -1;
 function reveal() {
@@ -77,6 +96,7 @@ function reveal() {
   cover.hidden = entered;
   content.hidden = !entered;
   nav.hidden = !entered;
+  if (entered) recording.pause();
   for (const [index, chapter] of chapters.entries()) {
     chapter.hidden = index > chapters.indexOf(target);
   }
@@ -122,6 +142,7 @@ welcomeEntry.addEventListener('click', async () => {
 }, {once:true});
 window.addEventListener('hashchange', reveal);
 reveal();
+if (!cover.hidden) recording.play().catch(syncRecordingButton);
 </script>
 <script src="interaction-audio.js" defer></script>
 </body>

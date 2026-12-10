@@ -32,7 +32,7 @@
 
   document.addEventListener('click', event => {
     const control = event.target.closest('a[href],button,summary,input[type="radio"],input[type="checkbox"]');
-    if (!control || control.matches(':disabled, [aria-disabled="true"], .welcome-entry')) return;
+    if (!control || control.matches(':disabled, [aria-disabled="true"], .welcome-entry, .welcome-audio-toggle')) return;
     if (control.matches('a') && !event.defaultPrevented && event.button === 0 &&
         !event.ctrlKey && !event.metaKey && !event.altKey && !event.shiftKey &&
         !control.hasAttribute('download') && (!control.target || control.target === '_self')) {
