@@ -49,7 +49,10 @@ body { font-family: "Maad Thmanyah", "Thmanyah Sans 1.2", "Thmanyah Sans", Tahom
     <span class="welcome-action">ابدأ الرحلة <span aria-hidden="true">←</span></span>
   </a>
   <button type="button" id="welcome-audio-toggle" class="welcome-audio-toggle">تشغيل الأذان</button>
-  <audio id="welcome-audio" preload="none" src="assets/maad-opening-adhan.m4a"></audio>
+  <audio id="welcome-audio" preload="auto" src="assets/maad-opening-adhan.m4a"></audio>
+  <script>
+    if (!location.hash) document.getElementById('welcome-audio').play().catch(() => {});
+  </script>
 </div>
 </section>
 <main id="entry-content">
@@ -142,7 +145,7 @@ welcomeEntry.addEventListener('click', async () => {
 }, {once:true});
 window.addEventListener('hashchange', reveal);
 reveal();
-if (!cover.hidden) recording.play().catch(syncRecordingButton);
+syncRecordingButton();
 </script>
 <script src="interaction-audio.js" defer></script>
 </body>
