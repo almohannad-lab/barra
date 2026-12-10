@@ -91,6 +91,35 @@ function reveal() {
     window.scrollTo({top:0,behavior:'instant'});
   }
 }
+const welcomeEntry = document.querySelector('.welcome-entry');
+welcomeEntry.addEventListener('click', async () => {
+  let audio;
+  try {
+    const Audio = window.AudioContext || window.webkitAudioContext;
+    if (!Audio) return;
+    audio = new Audio();
+    await audio.resume();
+    const start = audio.currentTime;
+    const end = start + 0.76;
+    const notes = [{frequency:440, delay:0}, {frequency:659.25, delay:0.12}];
+    for (const {frequency, delay} of notes) {
+      const tone = audio.createOscillator();
+      const volume = audio.createGain();
+      tone.type = 'sine';
+      tone.frequency.value = frequency;
+      volume.gain.setValueAtTime(0, start + delay);
+      volume.gain.linearRampToValueAtTime(0.045, start + delay + 0.04);
+      volume.gain.exponentialRampToValueAtTime(0.0001, end);
+      tone.connect(volume);
+      volume.connect(audio.destination);
+      tone.start(start + delay);
+      tone.stop(end);
+      if (delay > 0) tone.addEventListener('ended', () => audio.close().catch(() => {}), {once:true});
+    }
+  } catch {
+    if (audio && audio.state !== 'closed') audio.close().catch(() => {});
+  }
+}, {once:true});
 window.addEventListener('hashchange', reveal);
 reveal();
 </script>
