@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="أمين — تصور منصة رقمية لتسهيل استلام أمتعة ضيوف الرحمن وتتبعها وتسليمها في مكة المكرمة."
+    />
+    <meta name="theme-color" content="#071e2b" />
+    <title>أمين | بوابة رحلة الأمتعة في مكة</title>
+    <script>document.documentElement.classList.add("js");</script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <a class="skip-link" href="#main-content">تجاوز إلى المحتوى</a>
+    <div class="top-line"></div>
+    <div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+    <header class="site-header" id="top">
+      <div class="container nav-wrap">
+        <a class="brand" href="#top" aria-label="أمين - الصفحة الرئيسية">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 44 44" role="img">
+              <rect x="3" y="3" width="38" height="38" rx="13" fill="none" stroke="currentColor" stroke-width="2" />
+              <path d="M13 20.5h18v11H13z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+              <path d="M16.5 20.5v-3a5.5 5.5 0 0 1 11 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              <path d="m17.5 26 3 3 6-6" fill="none" stroke="#ddb46b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <strong>أمين</strong>
+            <small>رحلة مطمئنة ونسك</small>
+          </span>
+        </a>
+
+        <nav class="main-nav" aria-label="التنقل الرئيسي">
+          <a class="active" href="#home">الرئيسية</a>
+          <a href="#network-brief">الشبكة</a>
+          <a href="#service">الخدمة</a>
+          <a href="#map-section">الخريطة</a>
+          <a href="#journey">رحلة الضيف</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button class="language-button" type="button" aria-label="تغيير اللغة">EN</button>
+          <a class="nav-cta" href="#map-section">ابدأ الرحلة <span aria-hidden="true">↗</span></a>
+          <button class="menu-toggle" type="button" aria-label="فتح القائمة" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+      <div class="mobile-nav" aria-hidden="true">
+        <a href="#home">الرئيسية</a>
+        <a href="#network-brief">الشبكة</a>
+        <a href="#service">الخدمة</a>
+        <a href="#map-section">الخريطة</a>
+        <a href="#journey">رحلة الضيف</a>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="hero" id="home" aria-labelledby="hero-title">
+        <div class="hero-backdrop" aria-hidden="true">
+          <img src="https://images.pexels.com/photos/31339194/pexels-photo-31339194.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="" />
+          <div class="hero-backdrop-shade"></div>
+        </div>
+
+        <div class="hero-gate" id="hero-gate" aria-label="بوابة بداية تجربة أمين">
+          <div class="gate-topline"><span>AMIN / HOLY JOURNEY</span><span>مكة المكرمة · تصور 2026</span></div>
+          <div class="gate-stage">
+            <div class="gate-brand-lockup">
+              <span class="gate-mark" aria-hidden="true">
+                <svg viewBox="0 0 48 48"><path d="M11 20.5h26v19H11z"/><path d="M16 20.5v-4a8 8 0 0 1 16 0v4"/><path d="m16.5 30 4.1 4.1L32 22.7"/></svg>
+              </span>
+              <span><strong>أمين</strong><small>AMIN</small></span>
+            </div>
+            <h2>أمتعة في أمان،<br /><em>ونسـك في طمأنينة.</em></h2>
+            <p class="gate-intro">بوابة رقمية تجعل الطريق من نقطة الوصول إلى الوجهة أكثر وضوحًا وأخفّ على ضيف الرحمن.</p>
+            <button class="hero-orbit" id="start-experience" type="button" aria-label="ابدأ تجربة أمين" onclick="document.body.classList.add('experience-started')">
+              <span class="orbit-ring ring-a"></span><span class="orbit-ring ring-b"></span><span class="orbit-route route-one"></span><span class="orbit-route route-two"></span>
+              <span class="orbit-core" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M12 21h24v16H12z"/><path d="M17 21v-4a7 7 0 0 1 14 0v4"/><path d="m17 29 4 4 9-9"/></svg></span>
+              <span class="orbit-label">ابدأ التجربة</span>
+            </button>
+            <p class="gate-caption">من نقطة الوصول <b>إلى طمأنينة الوجهة</b></p>
+          </div>
+          <div class="gate-bottom">
+            <div class="gate-route-line"><i></i><span>شبكة تشغيل مقترحة حول الحرم</span></div>
+            <div class="gate-icons">
+              <span><svg viewBox="0 0 24 24"><path d="M5 10.5 12 4l7 6.5v8.2a1.3 1.3 0 0 1-1.3 1.3H6.3A1.3 1.3 0 0 1 5 18.7z"/><path d="M9 20v-5.2h6V20"/></svg>استلام</span>
+              <span><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 8v4l2.8 2"/></svg>تتبع</span>
+              <span><svg viewBox="0 0 24 24"><path d="m5 12.5 4.4 4.2L19 7.3"/></svg>أمان</span>
+              <span><svg viewBox="0 0 24 24"><path d="M12 21s6-5.4 6-11a6 6 0 1 0-12 0c0 5.6 6 11 6 11Z"/><circle cx="12" cy="10" r="2.1"/></svg>وجهة</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow light-eyebrow"><span></span> تصور تشغيلي لخدمة ضيوف الرحمن</div>
+            <h1 id="hero-title">خلّ أمتعتك علينا.<br /><em>وعِش مكة بخفة.</em></h1>
+            <p class="hero-lead">
+              منصة أمين تنظم استلام أمتعة ضيف الرحمن من نقطة الوصول، وتوصلها إلى الوجهة التي يحددها، مع تتبع واضح في كل خطوة.
+            </p>
+
+            <div class="hero-actions">
+              <a class="button button-gold" href="#map-section">استكشف شبكة مكة <span aria-hidden="true">←</span></a>
+              <a class="text-link light-link" href="#journey"><span class="play-icon">▶</span> كيف تعمل أمين؟</a>
+            </div>
+
+            <div class="hero-proof">
+              <div><strong>08</strong><span>مراكز مقترحة<br />حول مكة</span></div>
+              <div class="proof-rule"></div>
+              <div><strong>04</strong><span>مراحل<br />في الرحلة</span></div>
+              <div class="proof-rule"></div>
+              <div><strong>24/7</strong><span>تجربة تتبع<br />أوضح</span></div>
+            </div>
+          </div>
+
+          <div class="service-console" aria-label="محاكاة بداية رحلة أمين">
+            <div class="console-topline">
+              <div>
+                <span class="console-kicker">AMIN / SERVICE DESK</span>
+                <h2>ابدأ من هنا</h2>
+              </div>
+              <span class="status-pill"><i></i> تصور أولي</span>
+            </div>
+
+            <div class="console-intro">أخبرنا من أين تبدأ أمتعتك وإلى أين تريد أن تصل.</div>
+
+            <div class="service-field">
+              <span class="field-label"><span class="field-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 10.5 12 4l7 6.5v8.2a1.3 1.3 0 0 1-1.3 1.3H6.3A1.3 1.3 0 0 1 5 18.7z"/><path d="M9 20v-5.2h6V20"/></svg></span> نقطة الاستلام</span>
+              <div class="choice-row" data-choice-group="origin">
+                <button class="choice-button active" type="button" data-choice="المطار">المطار</button>
+                <button class="choice-button" type="button" data-choice="الحرم">الحرم</button>
+                <button class="choice-button" type="button" data-choice="منفذ وصول">منفذ وصول</button>
+              </div>
+            </div>
+
+            <div class="field-arrow" aria-hidden="true">↓</div>
+
+            <div class="service-field">
+              <span class="field-label"><span class="field-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s6-5.4 6-11a6 6 0 1 0-12 0c0 5.6 6 11 6 11Z"/><circle cx="12" cy="10" r="2.1"/></svg></span> الوجهة</span>
+              <div class="choice-row" data-choice-group="destination">
+                <button class="choice-button active" type="button" data-choice="الفندق">الفندق</button>
+                <button class="choice-button" type="button" data-choice="مركز أمين">مركز أمين</button>
+                <button class="choice-button" type="button" data-choice="وجهة أخرى">وجهة أخرى</button>
+              </div>
+            </div>
+
+            <button class="console-submit" id="launch-journey" type="button">استعرض رحلة أمتعتي <span aria-hidden="true">←</span></button>
+            <div class="route-preview" aria-live="polite">
+              <div class="route-preview-head"><span>مسار الرحلة المقترح</span><span class="route-state"><i></i> جاهز للعرض</span></div>
+              <div class="route-nodes"><strong id="origin-label">المطار</strong><span class="route-line"><i></i><i></i><i></i></span><strong id="destination-label">الفندق</strong></div>
+              <p id="route-preview-copy">نقطة الاستلام ← الوجهة المحددة</p>
+            </div>
+            <p class="console-note" id="launch-note">الخدمة المقترحة: من المطار إلى الفندق</p>
+          </div>
+        </div>
+
+        <a class="scroll-cue" href="#service"><span>مرر لاكتشاف الرحلة</span><i>↓</i></a>
+      </section>
+
+      <section class="service-strip" id="service" aria-label="مراحل خدمة أمين">
+        <div class="container strip-grid">
+          <article class="strip-item"><span class="strip-number">01</span><div><strong>استلام مرن</strong><p>من المطار أو الحرم أو منافذ الوصول.</p></div></article>
+          <article class="strip-item"><span class="strip-number">02</span><div><strong>وجهة محددة</strong><p>اختر الفندق أو المركز أو وجهة أخرى.</p></div></article>
+          <article class="strip-item"><span class="strip-number">03</span><div><strong>تتبع واضح</strong><p>باركود وتحديثات ترافق الرحلة.</p></div></article>
+          <article class="strip-item"><span class="strip-number">04</span><div><strong>تسليم آمن</strong><p>تصل الأمتعة إلى المكان الذي اخترته.</p></div></article>
+        </div>
+      </section>
+
+      <section class="network-brief section" id="network-brief" data-reveal aria-labelledby="network-title">
+        <div class="container network-grid">
+          <div class="network-visual" aria-label="تصور بصري لشبكة أمين حول الحرم">
+            <div class="network-glow"></div>
+            <span class="network-orbit orbit-outer"></span><span class="network-orbit orbit-inner"></span>
+            <span class="network-link link-north"></span><span class="network-link link-east"></span><span class="network-link link-south"></span><span class="network-link link-west"></span>
+            <button class="network-node node-north" type="button" data-network-center="0"><b>ش</b><small>الشمال</small></button>
+            <button class="network-node node-east" type="button" data-network-center="2"><b>ر</b><small>الشرق</small></button>
+            <button class="network-node node-south" type="button" data-network-center="4"><b>ج</b><small>الجنوب</small></button>
+            <button class="network-node node-west" type="button" data-network-center="6"><b>غ</b><small>الغرب</small></button>
+            <div class="network-core"><span class="core-ring"></span><strong>الحرم</strong><small>نقطة مرجعية</small></div>
+            <div class="network-legend"><i></i><span>مسار تصوري</span><i class="legend-core"></i><span>نقطة مركزية</span></div>
+          </div>
+          <div class="network-copy">
+            <span class="section-kicker">فكرة أمين في مشهد واحد</span>
+            <h2 id="network-title">ثمانية مراكز،<br /><em>ومسار واحد أكثر طمأنينة.</em></h2>
+            <p>لا تبدأ أمين من الحقيبة فقط؛ تبدأ من فهم حركة ضيف الرحمن في مكة. شبكة مقترحة من الجهات الأربع تضع الأمتعة في مسار أقرب، أوضح، وقابل للتطوير بالتنسيق مع الجهات ذات العلاقة.</p>
+            <div class="network-facts"><div><strong>08</strong><span>مراكز مقترحة</span></div><div><strong>04</strong><span>جهات حول مكة</span></div><div><strong>01</strong><span>تجربة متصلة</span></div></div>
+            <a class="network-link-cta" href="#map-section">استكشف المراكز على الخريطة <span aria-hidden="true">↘</span></a>
+            <small class="network-disclaimer">المواقع المعروضة تصور تشغيلي أولي، وليست مواقع معتمدة أو نهائية.</small>
+          </div>
+        </div>
+      </section>
+
+      <section class="story section container" data-reveal aria-labelledby="story-title">
+        <div class="story-media">
+          <img src="https://images.pexels.com/photos/30637793/pexels-photo-30637793.jpeg?auto=compress&cs=tinysrgb&w=1300" alt="ضيوف الرحمن في أحد شوارع مكة" loading="lazy" />
+          <div class="media-caption"><span>مكة المكرمة</span><strong>رحلة أخف، ونسك أهدأ.</strong></div>
+          <div class="media-stamp">AMIN<br /><small>HOLY JOURNEY</small></div>
+        </div>
+        <div class="story-copy">
+          <span class="section-kicker">لماذا أمين؟</span>
+          <h2 id="story-title">مشكلة صغيرة،<br /><em>لكن أثرها كبير.</em></h2>
+          <p>
+            يصل ضيف الرحمن إلى المطار أو الحرم محمّلًا بأمتعته، ثم يبدأ في البحث عن وسيلة آمنة لتحريكها أو إيصالها إلى الفندق. هذا الجهد قد يثقل التجربة، خصوصًا على كبار السن والعائلات.
+          </p>
+          <p>
+            جاءت أمين لتجعل هذه الخطوة أكثر وضوحًا وتنظيمًا؛ يستلمها فريق الخدمة، وتتحرك في مسار معروف، حتى يبقى تركيز الضيف على رحلته ونسكه.
+          </p>
+          <div class="story-signature"><span class="signature-line"></span><span>من نقطة الوصول<br /><b>إلى طمأنينة الوجهة</b></span></div>
+        </div>
+      </section>
+
+      <section class="map-section section" id="map-section" data-reveal aria-labelledby="map-title">
+        <div class="container">
+          <div class="section-heading map-heading">
+            <div>
+              <span class="section-kicker">خريطة التشغيل المقترحة</span>
+              <h2 id="map-title">من الجهات الأربع،<br /><em>إلى ضيف واحد.</em></h2>
+            </div>
+            <div class="heading-side-copy">
+              <p>شبكة تصورية من ثمانية مراكز حول مكة، تساعد على تقليل المسافة بين الضيف وأمتعته، وتفتح مسارات أكثر مرونة للتشغيل.</p>
+              <span class="concept-note"><i></i> جميع المواقع المعروضة تصورية وغير معتمدة</span>
+            </div>
+          </div>
+
+          <div class="map-layout">
+            <div class="map-frame">
+              <div id="map" aria-label="خريطة مكة التفاعلية والمراكز المقترحة"></div>
+              <div class="map-toolbar">
+                <button id="show-all-centers" type="button"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 5h5M5 5v5M19 19h-5M19 19v-5M19 5h-5M19 5v5M5 19h5M5 19v-5"/></svg></span> عرض الشبكة كاملة</button>
+                <span>اسحب الخريطة أو اضغط على المركز</span>
+              </div>
+              <div class="map-location-badge"><span class="pulse-dot"></span><span>المركز المرجعي: <b>الحرم المكي</b></span></div>
+            </div>
+
+            <aside class="map-side">
+              <div class="map-side-head"><div><span class="side-kicker">AMIN NETWORK</span><h3>المراكز المقترحة</h3></div><span class="center-count">08</span></div>
+              <div class="center-list" id="center-list" aria-label="قائمة مراكز أمين المقترحة"></div>
+              <div class="map-side-foot"><span class="legend-line"></span><span>المسارات من الحرم إلى المراكز</span></div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="journey section container" id="journey" data-reveal aria-labelledby="journey-title">
+        <div class="section-heading centered-heading">
+          <span class="section-kicker">رحلة الضيف</span>
+          <h2 id="journey-title">أربع خطوات،<br /><em>وتخفّ الأمتعة.</em></h2>
+          <p>من أول تواصل إلى لحظة التسليم، صُممت التجربة لتكون مفهومة ومطمئنة.</p>
+        </div>
+
+        <div class="journey-steps">
+          <div class="journey-line" aria-hidden="true"></div>
+          <article class="journey-card" data-reveal style="--reveal-delay: .04s"><div class="journey-index">01</div><div class="journey-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 10.5 12 4l7 6.5v8.2a1.3 1.3 0 0 1-1.3 1.3H6.3A1.3 1.3 0 0 1 5 18.7z"/><path d="M9 20v-5.2h6V20"/></svg></div><span>استلام</span><h3>نستلم الأمتعة</h3><p>من المطار أو الحرم أو نقطة الوصول المخصصة.</p></article>
+          <article class="journey-card" data-reveal style="--reveal-delay: .12s"><div class="journey-index">02</div><div class="journey-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s6-5.4 6-11a6 6 0 1 0-12 0c0 5.6 6 11 6 11Z"/><circle cx="12" cy="10" r="2.1"/></svg></div><span>توجيه</span><h3>يحدد الضيف وجهته</h3><p>فندق، مركز أمين، أو وجهة أخرى يختارها.</p></article>
+          <article class="journey-card" data-reveal style="--reveal-delay: .2s"><div class="journey-index">03</div><div class="journey-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 8v4l2.8 2"/></svg></div><span>تتبع</span><h3>يتابع المسار</h3><p>باركود وتحديثات تمنح الضيف صورة أوضح.</p></article>
+          <article class="journey-card" data-reveal style="--reveal-delay: .28s"><div class="journey-index">04</div><div class="journey-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.4 4.2L19 7.3"/></svg></div><span>تسليم</span><h3>تصل بأمان</h3><p>تسليم الأمتعة في الوجهة المحددة.</p></article>
+        </div>
+      </section>
+
+      <section class="visual-story section" data-reveal aria-labelledby="visual-story-title">
+        <div class="container">
+          <div class="section-heading gallery-heading">
+            <div><span class="section-kicker">في قلب الرحلة</span><h2 id="visual-story-title">مكة كما يعيشها<br /><em>ضيف الرحمن.</em></h2></div>
+            <p>الصور هنا ليست زينة؛ إنها تذكير بسبب وجود أمين: أن نعيد للضيف خفة اللحظة وهدوءها.</p>
+          </div>
+          <div class="gallery-grid">
+            <article class="gallery-card gallery-large" data-reveal style="--reveal-delay: .04s"><img src="https://images.pexels.com/photos/35332388/pexels-photo-35332388.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="مشهد جوي للمسجد الحرام في مكة" loading="lazy" /><div class="gallery-overlay"><span>مكة من الأعلى</span><strong>كل الطرق تقود إلى الطمأنينة.</strong></div></article>
+            <article class="gallery-card" data-reveal style="--reveal-delay: .12s"><img src="https://images.pexels.com/photos/31339194/pexels-photo-31339194.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="المسجد الحرام ليلًا والضيوف يؤدون مناسكهم" loading="lazy" /><div class="gallery-overlay"><span>في رحاب الحرم</span><strong>حين يصبح الوقت للنسك.</strong></div></article>
+            <article class="gallery-card" data-reveal style="--reveal-delay: .2s"><img src="https://images.pexels.com/photos/30637793/pexels-photo-30637793.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="ضيوف الرحمن في طريقهم في مكة" loading="lazy" /><div class="gallery-overlay"><span>في الطريق</span><strong>نخفف عنك ما يمكن.</strong></div></article>
+          </div>
+          <p class="photo-credit">الصور المرجعية: <a href="https://www.pexels.com/" target="_blank" rel="noreferrer">Pexels</a> · تستخدم هذه الصور في النموذج الأولي ويمكن استبدالها بأصول الهوية المعتمدة.</p>
+        </div>
+      </section>
+
+      <section class="trust-section section" id="trust" aria-labelledby="trust-title">
+        <div class="container">
+          <div class="trust-shell" data-reveal>
+            <div class="trust-copy"><span class="section-kicker light-kicker">تصور قابل للتطوير</span><h2 id="trust-title">الخدمة تبدأ من<br /><em>وضوح التجربة.</em></h2><p>يمكن تطوير أمين بالتنسيق مع الجهات ذات العلاقة، لتصبح طبقة تشغيلية داعمة لتجربة ضيوف الرحمن في مكة.</p></div>
+            <div class="trust-stats"><div><strong>08</strong><span>مراكز تشغيلية مقترحة</span></div><div><strong>04</strong><span>مراحل واضحة للضيف</span></div><div><strong>01</strong><span>هدف: نسك أكثر طمأنينة</span></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="faq section container" data-reveal aria-labelledby="faq-title">
+        <div class="faq-heading"><span class="section-kicker">أسئلة متوقعة</span><h2 id="faq-title">كلما اتضحت الخطوة،<br /><em>زادت الطمأنينة.</em></h2></div>
+        <div class="faq-list">
+          <details open><summary>من أين يمكن استلام الأمتعة؟<span>＋</span></summary><p>التصور يقترح الاستلام من المطار أو الحرم أو منافذ وصول مخصصة، وفق ما تعتمده الجهات ذات العلاقة.</p></details>
+          <details><summary>إلى أين يمكن توصيل الأمتعة؟<span>＋</span></summary><p>إلى أحد مراكز أمين المقترحة، أو الفندق، أو الوجهة التي يحددها الضيف عبر المنصة.</p></details>
+          <details><summary>هل المراكز والمواقع معتمدة؟<span>＋</span></summary><p>لا. المواقع المعروضة في هذه الصفحة تصور تشغيلي أولي للنقاش والتطوير وليست اعتمادًا لمواقع فعلية.</p></details>
+          <details><summary>كيف يعرف الضيف مكان أمتعته؟<span>＋</span></summary><p>من خلال رقم تتبع أو باركود وتحديثات رقمية توضح انتقال الأمتعة حتى لحظة التسليم.</p></details>
+        </div>
+      </section>
+
+      <section class="final-cta container" data-reveal aria-labelledby="final-title">
+        <div class="final-cta-bg" aria-hidden="true"><img src="https://images.pexels.com/photos/31339194/pexels-photo-31339194.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="" /></div>
+        <div class="final-cta-content"><span class="section-kicker light-kicker">AMIN / HOLY JOURNEY</span><h2 id="final-title">أمتعة في أمان،<br />وضيف الرحمن في راحة.</h2><a class="button button-gold" href="#top">العودة إلى بداية الرحلة <span aria-hidden="true">↑</span></a></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-top"><div class="footer-brand"><span class="brand-mini">أمين</span><span>رحلة مطمئنة ونسك</span></div><nav><a href="#service">الخدمة</a><a href="#map-section">الخريطة</a><a href="#journey">رحلة الضيف</a><a href="#faq-title">الأسئلة</a></nav><a class="back-top" href="#top">الأعلى ↑</a></div>
+      <div class="container footer-bottom"><span>تصور واجهة أولية · مكة المكرمة</span><span>© 2026 AMIN CONCEPT</span></div>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="app.js"></script>
+  </body>
+</html>
