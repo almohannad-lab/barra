@@ -1,9 +1,9 @@
 :root {
-  --maad-night:#0b172b;
-  --maad-surface:#142640;
-  --maad-accent:#92e2ee;
+  --maad-night:#164681;
+  --maad-surface:#103665;
+  --maad-accent:#d8b76b;
   --maad-paper:#f5f8fb;
-  --maad-text:#192e49;
+  --maad-text:#123763;
 }
 html{scroll-padding-top:5.6rem}
 .maad-site-nav{
@@ -26,7 +26,7 @@ html{scroll-padding-top:5.6rem}
   display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
   min-height:0;gap:clamp(18px,4vw,54px);align-items:center;
   margin:0 0 clamp(36px,6vw,74px);padding:clamp(22px,5vw,54px);border-radius:24px;
-  background:radial-gradient(ellipse at 0 100%,#244463 0,var(--maad-night) 62%);
+  background:radial-gradient(ellipse at 0 100%,#20558e 0,var(--maad-night) 62%);
 }
 .maad-platform .home-hero::after{display:none}
 .maad-platform .home-hero .hero-copy{width:100%;margin:0;padding:0}
@@ -53,7 +53,7 @@ html{scroll-padding-top:5.6rem}
 .maad-platform .catalog{max-width:none;background:white;border:1px solid #d3e0ea;box-shadow:none;border-radius:18px}
 .maad-platform .catalog img{aspect-ratio:16/10;height:auto}
 .maad-platform .catalog .panel{border:0;padding:20px;display:flex;flex-direction:column;align-items:flex-start;box-shadow:none}
-.maad-platform .catalog .panel>p:first-child{background:#e4f3f7;border-radius:6px;color:#173f57;padding:2px 8px;font-size:.88rem}
+.maad-platform .catalog .panel>p:first-child{background:#f8f0df;border-radius:6px;color:#123763;padding:2px 8px;font-size:.88rem}
 .maad-platform .catalog .panel h2{font-size:1.28rem}
 .maad-platform .catalog .panel a{min-height:44px}
 .maad-platform .catalog .start-simulation{margin-top:auto}
@@ -99,3 +99,50 @@ html{scroll-padding-top:5.6rem}
 }
 :root{--maad-font:"IBM Plex Sans Arabic",Tahoma,Arial,sans-serif}
 body{font-family:var(--maad-font)}
+
+:root {
+  --maad-blue-dark: #103665;
+  --maad-gold-text: #79591f;
+  --night: var(--maad-blue-dark);
+  --sky: var(--maad-accent);
+  --line: #d8e1ec;
+}
+.maad-entry .opening,
+.maad-leadership .leadership {
+  background: linear-gradient(135deg, var(--maad-night), var(--maad-blue-dark));
+}
+.maad-entry .welcome-cover { color: var(--maad-night); }
+.maad-entry .welcome-tagline { color: var(--maad-gold-text); }
+.maad-entry .welcome-action,
+.maad-entry .action,
+.maad-leadership .action,
+.maad-platform .hero-copy .hero-actions a:not(.secondary-action) {
+  background: var(--maad-accent);
+  color: var(--maad-blue-dark);
+}
+.maad-entry .welcome-entry:hover .welcome-action { background: #e7c980; }
+.maad-platform {
+  --green: var(--maad-night);
+  --gold: var(--maad-accent);
+  --ink: var(--maad-text);
+}
+.maad-platform .hero,
+.maad-platform .catalog .start-simulation { background-color: var(--maad-night); }
+.maad-platform .maad-overview-card summary,
+.maad-platform .maad-overview-card h2,
+.maad-platform .jobs-card summary { color: var(--maad-accent); }
+.maad-platform .maad-overview-card,
+.maad-platform .overview-copy,
+.maad-platform .jobs-card,
+.maad-platform .jobs-card p { border-color: #d8b76b80; }
+.maad-platform .anchors a,
+.maad-platform .simulation-options button:hover:not(:disabled),
+.maad-platform .simulation-options .selected { background: #f8f0df; }
+.maad-platform .simulation-feedback:not(:empty),
+.maad-platform footer { border-color: var(--maad-accent); }
+.maad-archive .controls button,
+.maad-archive .pages button[aria-current=true] {
+  background: var(--maad-accent);
+  color: var(--maad-blue-dark);
+}
+.maad-archive footer { background: var(--maad-night); }
