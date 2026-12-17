@@ -33,14 +33,31 @@ body { font-family: "Maad Thmanyah", "Thmanyah Sans 1.2", "Thmanyah Sans", Tahom
 .guest-steps-heading h3{margin:0;color:#e8f7ff;font-size:clamp(1.35rem,2.8vw,2rem);line-height:1.25}
 .guest-steps-heading p{margin:0;color:#9de8f5;font-size:.9rem}
 .guest-steps-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.guest-step{min-height:126px;display:flex;flex-direction:column;justify-content:space-between;padding:15px 14px 16px;border:1px solid #76d9ed45;border-radius:14px;background:#0e2037;transition:transform .25s ease,border-color .25s ease,background .25s ease}
-.guest-step:hover{transform:translateY(-3px);border-color:#9de8f5a8;background:#122a46}
+.guest-step{position:relative;display:block;width:100%;min-height:126px;padding:0;border:0;background:transparent;color:inherit;text-align:right;cursor:pointer;perspective:1100px;font:inherit}
+.guest-step:focus-visible{outline:2px solid #ffe08a;outline-offset:4px;border-radius:16px}
+.guest-step-inner{position:relative;display:block;width:100%;min-height:126px;transform-style:preserve-3d;transition:transform .72s cubic-bezier(.22,.61,.36,1)}
+.guest-step.is-flipped .guest-step-inner{transform:rotateY(180deg)}
+.guest-step-face{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:15px 14px 16px;border:1px solid #76d9ed45;border-radius:14px;background:#0e2037;box-shadow:0 7px 18px #06142626;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:border-color .25s ease,background .25s ease,box-shadow .25s ease}
+.guest-step-front{z-index:2}
+.guest-step:hover .guest-step-front,.guest-step.is-selected .guest-step-front{border-color:#9de8f5a8;background:#122a46;box-shadow:0 10px 24px #06142652}
+.guest-step.is-selected .guest-step-front{animation:guest-step-pulse .6s ease}
+@keyframes guest-step-pulse{0%{transform:scale(1)}40%{transform:scale(1.025)}100%{transform:scale(1)}}
+.guest-step-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .guest-step-index{color:#76d9ed;font-size:.78rem;letter-spacing:.12em;direction:ltr}
-.guest-step strong{display:block;color:#9de8f5;font-size:1.18rem;line-height:1.2}
-.guest-step span:last-child{display:block;margin-top:4px;color:#d7e8f2;font-size:.92rem;line-height:1.6}
+.guest-step-hint{padding:3px 7px;border:1px solid #f2c66d88;border-radius:999px;color:#ffe08a;font-size:.66rem;white-space:nowrap}
+.guest-step-copy{display:block}
+.guest-step-copy strong{display:block;color:#9de8f5;font-size:1.18rem;line-height:1.2}
+.guest-step-copy>span{display:block;margin-top:4px;color:#d7e8f2;font-size:.92rem;line-height:1.6}
+.guest-step-back{transform:rotateY(180deg);display:grid;grid-template-columns:.95fr 1.05fr;align-items:center;gap:10px;overflow:hidden;direction:ltr;background:linear-gradient(135deg,#173b59,#0d263f);border-color:#f2c66d99;box-shadow:0 12px 28px #050c175c}
+.guest-step-visual{display:grid;place-items:center;min-width:0}
+.welcome-illustration{display:block;width:100%;max-width:150px;height:auto}
+.guest-step-back-copy{display:flex;flex-direction:column;gap:4px;min-width:0;text-align:right;direction:rtl}
+.guest-step-back-kicker{color:#ffe08a;font-size:.72rem;line-height:1.4}
+.guest-step-back-copy strong{color:#fff0b4;font-size:1.15rem;line-height:1.2}
+.guest-step-back-copy>span:last-child{color:#d7e8f2;font-size:.86rem;line-height:1.5}
 @media(max-width:980px){.guest-steps-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:680px){.guest-steps-heading{display:block}.guest-steps-heading p{margin-top:5px}.guest-steps-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:420px){.guest-steps-grid{grid-template-columns:1fr}.guest-step{min-height:108px}}
+@media(max-width:420px){.guest-steps-grid{grid-template-columns:1fr}.guest-step{min-height:114px}.guest-step-inner{min-height:114px}.guest-step-back{grid-template-columns:.9fr 1.1fr}.welcome-illustration{max-width:132px}}
 </style>
 <link rel="stylesheet" href="academy.css">
 </head>
@@ -87,8 +104,137 @@ body { font-family: "Maad Thmanyah", "Thmanyah Sans 1.2", "Thmanyah Sans", Tahom
 <nav class="anchors" aria-label="أقسام المسار"><a href="#article">المقال</a><a href="#videos">السلسلة المرئية</a><a href="#lessons">الدروس</a><a href="#assessment">المحاكاة التفاعلية</a></nav>
 <section class="panel" id="article"><h2>شرف التواصل مع ضيف الرحمن</h2><p>قد يصل الحاج أو المعتمر بعد سفر طويل، يحمل معه شوق الوصول وأسئلة عن الطريق أو السكن أو موعد تجمع مجموعته. وحين تستقبله بترحيب صادق، وتنصت له حتى تفهم حاجته، فأنت تؤدي جانبًا من شرف خدمة ضيوف الرحمن وتعينه على مواصلة رحلته بطمأنينة.</p><p>يظهر أثر الكلمة الواضحة حين يعرف الضيف أين يتجه ومن يسأل إذا احتاج إلى المساعدة. وقد تختصر إشارة على خريطة وقتًا وجهدًا على أسرة كاملة. ومن حسن الضيافة أن تصون كرامة الضيف عند اختلاف اللغة، وأن تتأكد من وضوح ما شرحته قبل أن تودّعه.</p></section>
 <section class="guest-steps" aria-labelledby="guest-steps-title">
-<div class="guest-steps-heading"><div><p>خطوات بسيطة تصنع فرقًا</p><h3 id="guest-steps-title">في استقبال ضيف الرحمن</h3></div></div>
-<div class="guest-steps-grid"><div class="guest-step"><span class="guest-step-index">01</span><div><strong>ابتسم</strong><span>عند استقبال الضيف.</span></div></div><div class="guest-step"><span class="guest-step-index">02</span><div><strong>رحّب</strong><span>به قبل أن يسأل.</span></div></div><div class="guest-step"><span class="guest-step-index">03</span><div><strong>تواصل بصريًا</strong><span>بلطف.</span></div></div><div class="guest-step"><span class="guest-step-index">04</span><div><strong>استمع</strong><span>حتى يُكمل حديثه.</span></div></div><div class="guest-step"><span class="guest-step-index">05</span><div><strong>بادر</strong><span>بعرض المساعدة.</span></div></div><div class="guest-step"><span class="guest-step-index">06</span><div><strong>اسأل</strong><span>لتفهم ما يحتاجه.</span></div></div><div class="guest-step"><span class="guest-step-index">07</span><div><strong>أرشد</strong><span>الضيف بوضوح.</span></div></div><div class="guest-step"><span class="guest-step-index">08</span><div><strong>اعتذر</strong><span>عند التأخير.</span></div></div><div class="guest-step"><span class="guest-step-index">09</span><div><strong>أطلع</strong><span>الضيف على مستجدات طلبه.</span></div></div><div class="guest-step"><span class="guest-step-index">10</span><div><strong>تابع</strong><span>حتى يُحلّ طلبه.</span></div></div><div class="guest-step"><span class="guest-step-index">11</span><div><strong>احفظ</strong><span>خصوصية الضيف.</span></div></div><div class="guest-step"><span class="guest-step-index">12</span><div><strong>ودّع</strong><span>الضيف بحرارة.</span></div></div></div>
+<div class="guest-steps-heading"><div><p>اضغط على «رحّب» لتجربة التفاعل</p><h3 id="guest-steps-title">في استقبال ضيف الرحمن</h3></div></div>
+<div class="guest-steps-grid"><button class="guest-step" type="button" data-guest-step="smile" aria-pressed="false" aria-label="ابتسم عند استقبال الضيف.">
+<span class="guest-step-inner">
+<span class="guest-step-face guest-step-front">
+<span class="guest-step-top"><span class="guest-step-index">01</span></span>
+<span class="guest-step-copy"><strong>ابتسم</strong><span>عند استقبال الضيف.</span></span>
+</span>
+
+</span>
+</button><button class="guest-step guest-step--welcome" type="button" data-guest-step="welcome" aria-pressed="false" aria-label="رحّب به قبل أن يسأل.">
+<span class="guest-step-inner">
+<span class="guest-step-face guest-step-front">
+<span class="guest-step-top"><span class="guest-step-index">02</span><span class="guest-step-hint">اضغط للتجربة</span></span>
+<span class="guest-step-copy"><strong>رحّب</strong><span>به قبل أن يسأل.</span></span>
+</span>
+<span class="guest-step-face guest-step-back" aria-hidden="true">
+<span class="guest-step-visual"><svg class="welcome-illustration" viewBox="0 0 320 190" role="img" aria-label="مشهد ترحيب بضيف">
+<defs>
+<linearGradient id="welcomeSky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1a4661"/><stop offset="1" stop-color="#0b213a"/></linearGradient>
+<linearGradient id="welcomeGold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#e9a94d"/></linearGradient>
+<filter id="welcomeShadow" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="6" stdDeviation="5" flood-color="#020914" flood-opacity=".45"/></filter>
+</defs>
+<rect width="320" height="190" rx="16" fill="url(#welcomeSky)"/>
+<path d="M35 148V76a125 125 0 0 1 250 0v72" fill="none" stroke="#f2c66d" stroke-opacity=".23" stroke-width="8"/>
+<circle cx="260" cy="36" r="21" fill="#ffe08a" fill-opacity=".18"/>
+<circle cx="260" cy="36" r="9" fill="#ffe08a" fill-opacity=".76"/>
+<path d="M22 152h276" stroke="#9de8f5" stroke-opacity=".25" stroke-width="2"/>
+<g filter="url(#welcomeShadow)">
+<circle cx="220" cy="69" r="16" fill="#e7ae84"/>
+<path d="M205 68c1-13 8-21 18-21 8 0 14 5 16 13-7-3-12-6-18-5-5 1-9 6-16 13Z" fill="#12243a"/>
+<path d="M202 94c5-8 12-12 21-12 11 0 19 5 24 14l10 39h-63Z" fill="#1a9eb1"/>
+<path d="M208 96c-13 9-22 17-34 27" fill="none" stroke="#1a9eb1" stroke-width="13" stroke-linecap="round"/>
+<path d="M175 122c-5 0-9-3-12-7" fill="none" stroke="#e7ae84" stroke-width="8" stroke-linecap="round"/>
+<path d="M216 136v16M236 136v16" stroke="#18314a" stroke-width="10" stroke-linecap="round"/>
+</g>
+<g filter="url(#welcomeShadow)">
+<circle cx="103" cy="78" r="15" fill="#c98763"/>
+<path d="M88 78c0-13 8-22 18-22 8 0 14 5 16 13-9-3-17 1-24 7-4 3-7 4-10 2Z" fill="#251d2a"/>
+<path d="M83 102c6-10 14-15 24-15 12 0 21 6 26 16l8 34H75Z" fill="#f0d5a0"/>
+<path d="M124 101c12 7 22 14 32 24" fill="none" stroke="#f0d5a0" stroke-width="13" stroke-linecap="round"/>
+<path d="M157 124c5 0 9-3 12-7" fill="none" stroke="#c98763" stroke-width="8" stroke-linecap="round"/>
+<path d="M95 137v15M115 137v15" stroke="#d6b070" stroke-width="10" stroke-linecap="round"/>
+</g>
+<path d="M149 54c0-12 10-20 22-20h39c12 0 22 8 22 20s-10 20-22 20h-19l-10 10-1-10h-9c-12 0-22-8-22-20Z" fill="#f7fafc" fill-opacity=".93"/>
+<circle cx="179" cy="54" r="4" fill="#1a9eb1"/><circle cx="190" cy="54" r="4" fill="#e6b85d"/><circle cx="201" cy="54" r="4" fill="#1a9eb1"/>
+<path d="m60 43 3 7 8 3-8 3-3 8-3-8-8-3 8-3Z" fill="url(#welcomeGold)"/>
+</svg></span>
+<span class="guest-step-back-copy"><span class="guest-step-back-kicker">ترحيب يسبق السؤال</span><strong>أهلًا وسهلًا</strong><span>كلمة دافئة تمنح الضيف شعورًا بالأمان.</span></span>
+</span>
+</span>
+</button><button class="guest-step" type="button" data-guest-step="eye-contact" aria-pressed="false" aria-label="تواصل بصريًا بلطف.">
+<span class="guest-step-inner">
+<span class="guest-step-face guest-step-front">
+<span class="guest-step-top"><span class="guest-step-index">03</span></span>
+<span class="guest-step-copy"><strong>تواصل بصريًا</strong><span>بلطف.</span></span>
+</span>
+
+</span>
+</button><button class="guest-step" type="button" data-guest-step="listen" aria-pressed="false" aria-label="استمع حتى يُكمل حديثه.">
+<span class="guest-step-inner">
+<span class="guest-step-face guest-step-front">
+<span class="guest-step-top"><span class="guest-step-index">04</span></span>
+<span class="guest-step-copy"><strong>استمع</strong><span>حتى يُكمل حديثه.</span></span>
+</span>
+
+</span>
+</button><button class="guest-step" type="button" data-guest-step="offer-help" aria-pressed="false" aria-label="بادر بعرض المساعدة.">
+<span class="guest-step-inner">
+<span class="guest-step-face guest-step-front">
+<span class="guest-step-top"><span class="guest-step-index">05</span></span>
+<span class="guest-step-copy"><strong>بادر</strong><span>بعرض المساعدة.</span></span>
+</span>
+
+</span>
+</button><button class="guest-step" type="button" data-guest-step="ask" aria-pressed="false" aria-label="اسأل لتفهم ما يحتاجه.">
+<span class="guest-step-inner">
+<span class="guest-step-face guest-step-front">
+<span class="guest-step-top"><span class="guest-step-index">06</span></span>
+<span class="guest-step-copy"><strong>اسأل</strong><span>لتفهم ما يحتاجه.</span></span>
+</span>
+
+</span>
+</button><button class="guest-step" type="button" data-guest-step="guide" aria-pressed="false" aria-label="أرشد الضيف بوضوح.">
+<span class="guest-step-inner">
+<span class="guest-step-face guest-step-front">
+<span class="guest-step-top"><span class="guest-step-index">07</span></span>
+<span class="guest-step-copy"><strong>أرشد</strong><span>الضيف بوضوح.</span></span>
+</span>
+
+</span>
+</button><button class="guest-step" type="button" data-guest-step="apologize" aria-pressed="false" aria-label="اعتذر عند التأخير.">
+<span class="guest-step-inner">
+<span class="guest-step-face guest-step-front">
+<span class="guest-step-top"><span class="guest-step-index">08</span></span>
+<span class="guest-step-copy"><strong>اعتذر</strong><span>عند التأخير.</span></span>
+</span>
+
+</span>
+</button><button class="guest-step" type="button" data-guest-step="update" aria-pressed="false" aria-label="أطلع الضيف على مستجدات طلبه.">
+<span class="guest-step-inner">
+<span class="guest-step-face guest-step-front">
+<span class="guest-step-top"><span class="guest-step-index">09</span></span>
+<span class="guest-step-copy"><strong>أطلع</strong><span>الضيف على مستجدات طلبه.</span></span>
+</span>
+
+</span>
+</button><button class="guest-step" type="button" data-guest-step="follow-up" aria-pressed="false" aria-label="تابع حتى يُحلّ طلبه.">
+<span class="guest-step-inner">
+<span class="guest-step-face guest-step-front">
+<span class="guest-step-top"><span class="guest-step-index">10</span></span>
+<span class="guest-step-copy"><strong>تابع</strong><span>حتى يُحلّ طلبه.</span></span>
+</span>
+
+</span>
+</button><button class="guest-step" type="button" data-guest-step="privacy" aria-pressed="false" aria-label="احفظ خصوصية الضيف.">
+<span class="guest-step-inner">
+<span class="guest-step-face guest-step-front">
+<span class="guest-step-top"><span class="guest-step-index">11</span></span>
+<span class="guest-step-copy"><strong>احفظ</strong><span>خصوصية الضيف.</span></span>
+</span>
+
+</span>
+</button><button class="guest-step" type="button" data-guest-step="farewell" aria-pressed="false" aria-label="ودّع الضيف بحرارة.">
+<span class="guest-step-inner">
+<span class="guest-step-face guest-step-front">
+<span class="guest-step-top"><span class="guest-step-index">12</span></span>
+<span class="guest-step-copy"><strong>ودّع</strong><span>الضيف بحرارة.</span></span>
+</span>
+
+</span>
+</button></div>
 </section>
 <section class="panel video" id="videos"><details><summary>السلسلة المرئية · قريبًا</summary><p>ستُضاف الحلقات إلى هذه الصفحة عند جاهزيتها.</p><ul><li>الاستقبال والإنصات في أول لقاء</li><li>التواصل عند اختلاف اللغة</li><li>توجيه الضيف والتحقق من وضوح الخطوة التالية</li></ul></details></section>
 <section class="panel" id="lessons"><h2>الدروس التطبيقية</h2>
@@ -315,6 +461,36 @@ function render(focus=false){
   if(focus)title.focus();
 }
 render();
+})();
+</script>
+<script>
+(() => {
+  const cards = Array.from(document.querySelectorAll('.guest-step[data-guest-step]'));
+  if (!cards.length) return;
+  const resetCards = () => {
+    cards.forEach(card => {
+      card.classList.remove('is-flipped', 'is-selected');
+      card.setAttribute('aria-pressed', 'false');
+      const back = card.querySelector('.guest-step-back');
+      if (back) back.setAttribute('aria-hidden', 'true');
+    });
+  };
+  cards.forEach(card => {
+    card.addEventListener('click', () => {
+      const isWelcome = card.dataset.guestStep === 'welcome';
+      const isAlreadyOpen = isWelcome && card.classList.contains('is-flipped');
+      resetCards();
+      if (isAlreadyOpen) return;
+      card.setAttribute('aria-pressed', 'true');
+      if (isWelcome) {
+        card.classList.add('is-flipped');
+        const back = card.querySelector('.guest-step-back');
+        if (back) back.setAttribute('aria-hidden', 'false');
+      } else {
+        card.classList.add('is-selected');
+      }
+    });
+  });
 })();
 </script>
 <script src="interaction-audio.js" defer></script>
