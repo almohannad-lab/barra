@@ -33,9 +33,9 @@ body { font-family: "Maad Thmanyah", "Thmanyah Sans 1.2", "Thmanyah Sans", Tahom
 .guest-steps-heading h3{margin:0;color:#e8f7ff;font-size:clamp(1.35rem,2.8vw,2rem);line-height:1.25}
 .guest-steps-heading p{margin:0;color:#9de8f5;font-size:.9rem}
 .guest-steps-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.guest-step{position:relative;display:block;width:100%;min-height:126px;padding:0;border:0;background:transparent;color:inherit;text-align:right;cursor:pointer;perspective:1100px;font:inherit}
+.guest-step{position:relative;display:block;width:100%;min-height:150px;padding:0;border:0;background:transparent;color:inherit;text-align:right;cursor:pointer;perspective:1100px;font:inherit}
 .guest-step:focus-visible{outline:2px solid #ffe08a;outline-offset:4px;border-radius:16px}
-.guest-step-inner{position:relative;display:block;width:100%;min-height:126px;transform-style:preserve-3d;transition:transform .72s cubic-bezier(.22,.61,.36,1)}
+.guest-step-inner{position:relative;display:block;width:100%;min-height:150px;transform-style:preserve-3d;transition:transform .72s cubic-bezier(.22,.61,.36,1)}
 .guest-step.is-flipped .guest-step-inner{transform:rotateY(180deg)}
 .guest-step-face{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:15px 14px 16px;border:1px solid #76d9ed45;border-radius:14px;background:#0e2037;box-shadow:0 7px 18px #06142626;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:border-color .25s ease,background .25s ease,box-shadow .25s ease}
 .guest-step-front{z-index:2}
@@ -46,16 +46,16 @@ body { font-family: "Maad Thmanyah", "Thmanyah Sans 1.2", "Thmanyah Sans", Tahom
 .guest-step-copy{display:block}
 .guest-step-copy strong{display:block;color:#9de8f5;font-size:1.18rem;line-height:1.2}
 .guest-step-copy>span{display:block;margin-top:4px;color:#d7e8f2;font-size:.92rem;line-height:1.6}
-.guest-step-back{transform:rotateY(180deg);display:grid;grid-template-columns:.92fr 1.08fr;align-items:center;gap:10px;overflow:hidden;direction:ltr;background:linear-gradient(135deg,#173b59,#0d263f);border-color:#f2c66d99;box-shadow:0 12px 28px #050c175c}
+.guest-step-back{transform:rotateY(180deg);display:grid;grid-template-columns:.92fr 1.08fr;align-items:center;gap:8px;overflow:hidden;padding:12px;direction:ltr;background:linear-gradient(135deg,#173b59,#0d263f);border-color:#f2c66d99;box-shadow:0 12px 28px #050c175c}
 .guest-step-visual{display:grid;place-items:center;min-width:0}
-.guest-step-illustration{display:block;width:100%;max-width:150px;height:auto}
-.guest-step-back-copy{display:flex;flex-direction:column;gap:4px;min-width:0;text-align:right;direction:rtl}
-.guest-step-back-kicker{color:#ffe08a;font-size:.72rem;line-height:1.4}
-.guest-step-back-copy strong{color:#fff0b4;font-size:1.12rem;line-height:1.2}
-.guest-step-back-copy>span:last-child{color:#d7e8f2;font-size:.84rem;line-height:1.5}
+.guest-step-illustration{display:block;width:100%;max-width:116px;height:auto}
+.guest-step-back-copy{display:flex;flex-direction:column;gap:3px;min-width:0;text-align:right;direction:rtl}
+.guest-step-back-kicker{color:#ffe08a;font-size:.68rem;line-height:1.35}
+.guest-step-back-copy strong{color:#fff0b4;font-size:1rem;line-height:1.2}
+.guest-step-back-copy>span:last-child{color:#d7e8f2;font-size:.76rem;line-height:1.4}
 @media(max-width:980px){.guest-steps-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:680px){.guest-steps-heading{display:block}.guest-steps-heading p{margin-top:5px}.guest-steps-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:420px){.guest-steps-grid{grid-template-columns:1fr}.guest-step{min-height:114px}.guest-step-inner{min-height:114px}.guest-step-back{grid-template-columns:.9fr 1.1fr}.guest-step-illustration{max-width:132px}}
+@media(max-width:420px){.guest-steps-grid{grid-template-columns:1fr}.guest-step{min-height:132px}.guest-step-inner{min-height:132px}.guest-step-back{grid-template-columns:.9fr 1.1fr;padding:10px}.guest-step-illustration{max-width:104px}.guest-step-back-copy strong{font-size:.95rem}.guest-step-back-copy>span:last-child{font-size:.72rem}}
 </style>
 <link rel="stylesheet" href="academy.css">
 </head>
@@ -110,13 +110,13 @@ body { font-family: "Maad Thmanyah", "Thmanyah Sans 1.2", "Thmanyah Sans", Tahom
 <span class="guest-step-copy"><strong>ابتسم</strong><span>عند استقبال الضيف.</span></span>
 </span>
 <span class="guest-step-face guest-step-back" aria-hidden="true">
-<span class="guest-step-visual">undefined</span>
-<span class="guest-step-back-copy"><span class="guest-step-back-kicker">ابتسامة أولى</span><strong>تفتح الطريق أمام شعور الضيف بالراحة.</strong><span><svg class="guest-step-illustration" viewBox="0 0 220 150" role="img" aria-label="ابتسامة ترحيبية">
+<span class="guest-step-visual"><svg class="guest-step-illustration" viewBox="0 0 220 150" role="img" aria-label="ابتسامة ترحيبية">
 <circle cx="110" cy="76" r="47" fill="#f2c66d" fill-opacity=".2"/><circle cx="110" cy="76" r="35" fill="#ffe08a"/>
 <circle cx="97" cy="70" r="4" fill="#15314c"/><circle cx="123" cy="70" r="4" fill="#15314c"/>
 <path d="M94 85c8 13 24 13 32 0" fill="none" stroke="#15314c" stroke-width="5" stroke-linecap="round"/>
 <path d="m52 42 4 9 10 4-10 4-4 10-4-10-10-4 10-4Z" fill="#9de8f5"/><path d="m168 44 3 7 8 3-8 3-3 8-3-8-8-3 8-3Z" fill="#9de8f5"/>
-</svg></span></span>
+</svg></span>
+<span class="guest-step-back-copy"><span class="guest-step-back-kicker">بداية دافئة</span><strong>ابتسامة أولى</strong><span>تفتح الطريق أمام شعور الضيف بالراحة.</span></span>
 </span>
 </span>
 </button><button class="guest-step" type="button" data-guest-step="welcome" aria-pressed="false" aria-label="رحّب به قبل أن يسأل.">
@@ -126,15 +126,15 @@ body { font-family: "Maad Thmanyah", "Thmanyah Sans 1.2", "Thmanyah Sans", Tahom
 <span class="guest-step-copy"><strong>رحّب</strong><span>به قبل أن يسأل.</span></span>
 </span>
 <span class="guest-step-face guest-step-back" aria-hidden="true">
-<span class="guest-step-visual">undefined</span>
-<span class="guest-step-back-copy"><span class="guest-step-back-kicker">أهلًا وسهلًا</span><strong>ترحيب دافئ يسبق السؤال ويمنح الضيف أمانًا.</strong><span><svg class="guest-step-illustration" viewBox="0 0 220 150" role="img" aria-label="شخصان يتبادلان الترحيب">
+<span class="guest-step-visual"><svg class="guest-step-illustration" viewBox="0 0 220 150" role="img" aria-label="شخصان يتبادلان الترحيب">
 <path d="M25 124V58a85 85 0 0 1 170 0v66" fill="none" stroke="#f2c66d" stroke-opacity=".28" stroke-width="6"/>
 <circle cx="151" cy="54" r="13" fill="#e7ae84"/><path d="M139 53c1-13 8-19 16-19 7 0 11 4 13 11-9-3-15-1-22 6-3 3-5 3-7 2Z" fill="#12243a"/>
 <path d="M132 80c5-7 11-10 19-10 10 0 16 5 20 13l8 29h-50Z" fill="#1a9eb1"/><path d="M139 83c-14 8-25 16-38 27" fill="none" stroke="#1a9eb1" stroke-width="10" stroke-linecap="round"/>
 <circle cx="70" cy="64" r="12" fill="#c98763"/><path d="M58 64c0-11 7-18 15-18 7 0 11 4 13 11-8-2-14 1-20 6-3 2-5 2-8 1Z" fill="#281e2b"/>
 <path d="M53 87c4-8 11-12 19-12 10 0 17 5 21 13l6 24H44Z" fill="#f0d5a0"/><path d="M91 87c13 7 23 15 32 24" fill="none" stroke="#f0d5a0" stroke-width="10" stroke-linecap="round"/>
 <path d="M91 39c0-8 7-13 15-13h24c8 0 15 5 15 13s-7 13-15 13h-10l-7 7-1-7h-6c-8 0-15-5-15-13Z" fill="#f7fafc"/><circle cx="106" cy="39" r="3" fill="#1a9eb1"/><circle cx="116" cy="39" r="3" fill="#e6b85d"/><circle cx="126" cy="39" r="3" fill="#1a9eb1"/>
-</svg></span></span>
+</svg></span>
+<span class="guest-step-back-copy"><span class="guest-step-back-kicker">ترحيب يسبق السؤال</span><strong>أهلًا وسهلًا</strong><span>ترحيب دافئ يمنح الضيف شعورًا بالأمان.</span></span>
 </span>
 </span>
 </button><button class="guest-step" type="button" data-guest-step="eye-contact" aria-pressed="false" aria-label="تواصل بصريًا بلطف.">
@@ -144,12 +144,12 @@ body { font-family: "Maad Thmanyah", "Thmanyah Sans 1.2", "Thmanyah Sans", Tahom
 <span class="guest-step-copy"><strong>تواصل بصريًا</strong><span>بلطف.</span></span>
 </span>
 <span class="guest-step-face guest-step-back" aria-hidden="true">
-<span class="guest-step-visual">undefined</span>
-<span class="guest-step-back-copy"><span class="guest-step-back-kicker">حضورك معه</span><strong>نظرة لطيفة تقول للضيف: أنا معك.</strong><span><svg class="guest-step-illustration" viewBox="0 0 220 150" role="img" aria-label="تواصل بصري بلطف">
+<span class="guest-step-visual"><svg class="guest-step-illustration" viewBox="0 0 220 150" role="img" aria-label="تواصل بصري بلطف">
 <path d="M30 76c20-27 45-39 80-39s60 12 80 39c-20 27-45 39-80 39S50 103 30 76Z" fill="#9de8f5" fill-opacity=".15" stroke="#9de8f5" stroke-width="4"/>
 <circle cx="110" cy="76" r="25" fill="#ffe08a"/><circle cx="110" cy="76" r="10" fill="#15314c"/>
 <path d="m36 35 4 9 10 4-10 4-4 10-4-10-10-4 10-4Z" fill="#f2c66d"/><path d="m181 99 3 7 8 3-8 3-3 8-3-8-8-3 8-3Z" fill="#f2c66d"/>
-</svg></span></span>
+</svg></span>
+<span class="guest-step-back-copy"><span class="guest-step-back-kicker">حضور يطمئن</span><strong>أنا معك</strong><span>نظرة لطيفة تقول للضيف إنك حاضر لمساعدته.</span></span>
 </span>
 </span>
 </button><button class="guest-step" type="button" data-guest-step="listen" aria-pressed="false" aria-label="استمع حتى يُكمل حديثه.">
@@ -159,12 +159,12 @@ body { font-family: "Maad Thmanyah", "Thmanyah Sans 1.2", "Thmanyah Sans", Tahom
 <span class="guest-step-copy"><strong>استمع</strong><span>حتى يُكمل حديثه.</span></span>
 </span>
 <span class="guest-step-face guest-step-back" aria-hidden="true">
-<span class="guest-step-visual">undefined</span>
-<span class="guest-step-back-copy"><span class="guest-step-back-kicker">إنصات كامل</span><strong>دع الضيف يكمل حديثه قبل أن تبادر بالإجابة.</strong><span><svg class="guest-step-illustration" viewBox="0 0 220 150" role="img" aria-label="إنصات للضيف">
+<span class="guest-step-visual"><svg class="guest-step-illustration" viewBox="0 0 220 150" role="img" aria-label="إنصات للضيف">
 <path d="M76 106V70c0-30 18-49 42-49s42 19 42 49v14c0 15-8 25-20 25-9 0-15-6-15-15V79c0-9 5-15 14-15" fill="#9de8f5" fill-opacity=".2" stroke="#9de8f5" stroke-width="7" stroke-linecap="round"/>
 <path d="M82 104c-11-3-19-12-19-23 0-13 10-23 23-23" fill="none" stroke="#f2c66d" stroke-width="8" stroke-linecap="round"/>
 <path d="M176 52c9 7 14 17 14 28M188 39c13 10 20 24 20 40" fill="none" stroke="#ffe08a" stroke-width="5" stroke-linecap="round"/>
-</svg></span></span>
+</svg></span>
+<span class="guest-step-back-copy"><span class="guest-step-back-kicker">إنصات كامل</span><strong>دع الضيف يكمل</strong><span>استمع حتى تفهم حاجته قبل أن تبادر بالإجابة.</span></span>
 </span>
 </span>
 </button><button class="guest-step" type="button" data-guest-step="offer-help" aria-pressed="false" aria-label="بادر بعرض المساعدة.">
@@ -174,12 +174,12 @@ body { font-family: "Maad Thmanyah", "Thmanyah Sans 1.2", "Thmanyah Sans", Tahom
 <span class="guest-step-copy"><strong>بادر</strong><span>بعرض المساعدة.</span></span>
 </span>
 <span class="guest-step-face guest-step-back" aria-hidden="true">
-<span class="guest-step-visual">undefined</span>
-<span class="guest-step-back-copy"><span class="guest-step-back-kicker">يد العون</span><strong>خطوة صغيرة منك قد تختصر على الضيف الكثير.</strong><span><svg class="guest-step-illustration" viewBox="0 0 220 150" role="img" aria-label="عرض المساعدة">
+<span class="guest-step-visual"><svg class="guest-step-illustration" viewBox="0 0 220 150" role="img" aria-label="عرض المساعدة">
 <path d="M44 89c13-13 25-19 37-19h25c8 0 12 5 12 10s-4 10-12 10H87" fill="none" stroke="#f0d5a0" stroke-width="16" stroke-linecap="round"/>
 <path d="M176 62c-8 0-14 5-20 12l-20 23-18-10c-8-4-17 0-17 8 0 5 3 9 8 12l27 14c7 4 15 2 20-4l26-29" fill="none" stroke="#1a9eb1" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M111 36c7 10 18 8 22 18-13 1-22 9-24 20-2-11-10-19-23-20 5-10 16-8 25-18Z" fill="#ffe08a"/>
-</svg></span></span>
+</svg></span>
+<span class="guest-step-back-copy"><span class="guest-step-back-kicker">مبادرة بالعطاء</span><strong>يد العون</strong><span>خطوة صغيرة منك قد تختصر على الضيف الكثير.</span></span>
 </span>
 </span>
 </button><button class="guest-step" type="button" data-guest-step="ask" aria-pressed="false" aria-label="اسأل لتفهم ما يحتاجه.">
@@ -189,13 +189,13 @@ body { font-family: "Maad Thmanyah", "Thmanyah Sans 1.2", "Thmanyah Sans", Tahom
 <span class="guest-step-copy"><strong>اسأل</strong><span>لتفهم ما يحتاجه.</span></span>
 </span>
 <span class="guest-step-face guest-step-back" aria-hidden="true">
-<span class="guest-step-visual">undefined</span>
-<span class="guest-step-back-copy"><span class="guest-step-back-kicker">سؤال واضح</span><strong>افهم حاجة الضيف قبل أن تختار الإجابة.</strong><span><svg class="guest-step-illustration" viewBox="0 0 220 150" role="img" aria-label="سؤال لفهم الاحتياج">
+<span class="guest-step-visual"><svg class="guest-step-illustration" viewBox="0 0 220 150" role="img" aria-label="سؤال لفهم الاحتياج">
 <path d="M35 42c0-15 13-27 29-27h92c16 0 29 12 29 27s-13 27-29 27h-42l-20 19 2-19H64c-16 0-29-12-29-27Z" fill="#f7fafc"/>
 <text x="110" y="58" text-anchor="middle" font-size="42" font-family="Arial,sans-serif" font-weight="700" fill="#15314c">؟</text>
 <path d="M55 112c10-8 22-12 36-12h43c14 0 26 4 36 12" fill="none" stroke="#9de8f5" stroke-width="9" stroke-linecap="round"/>
 <circle cx="67" cy="112" r="7" fill="#f2c66d"/><circle cx="153" cy="112" r="7" fill="#f2c66d"/>
-</svg></span></span>
+</svg></span>
+<span class="guest-step-back-copy"><span class="guest-step-back-kicker">فهم الاحتياج</span><strong>سؤال واضح</strong><span>افهم حاجة الضيف قبل أن تختار الإجابة.</span></span>
 </span>
 </span>
 </button><button class="guest-step" type="button" data-guest-step="guide" aria-pressed="false" aria-label="أرشد الضيف بوضوح.">
@@ -205,12 +205,12 @@ body { font-family: "Maad Thmanyah", "Thmanyah Sans 1.2", "Thmanyah Sans", Tahom
 <span class="guest-step-copy"><strong>أرشد</strong><span>الضيف بوضوح.</span></span>
 </span>
 <span class="guest-step-face guest-step-back" aria-hidden="true">
-<span class="guest-step-visual">undefined</span>
-<span class="guest-step-back-copy"><span class="guest-step-back-kicker">طريق واضح</span><strong>اجعل الخطوة التالية سهلة ومفهومة.</strong><span><svg class="guest-step-illustration" viewBox="0 0 220 150" role="img" aria-label="إرشاد الضيف بوضوح">
+<span class="guest-step-visual"><svg class="guest-step-illustration" viewBox="0 0 220 150" role="img" aria-label="إرشاد الضيف بوضوح">
 <path d="M36 25h94v101H36Z" fill="#9de8f5" fill-opacity=".13" stroke="#9de8f5" stroke-width="4"/><path d="M130 25h54v101h-54" fill="#f2c66d" fill-opacity=".18" stroke="#f2c66d" stroke-width="4"/>
 <path d="m74 91 32-32 13 13 33-34" fill="none" stroke="#ffe08a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="m143 37 9 1-1 9" fill="none" stroke="#ffe08a" stroke-width="6" stroke-linecap="round"/>
 <circle cx="74" cy="91" r="8" fill="#1a9eb1"/><path d="M22 115h28" stroke="#f7fafc" stroke-width="5" stroke-linecap="round"/>
-</svg></span></span>
+</svg></span>
+<span class="guest-step-back-copy"><span class="guest-step-back-kicker">توجيه واضح</span><strong>طريق سهل</strong><span>اجعل الخطوة التالية مفهومة وميسّرة.</span></span>
 </span>
 </span>
 </button><button class="guest-step" type="button" data-guest-step="apologize" aria-pressed="false" aria-label="اعتذر عند التأخير.">
@@ -220,13 +220,13 @@ body { font-family: "Maad Thmanyah", "Thmanyah Sans 1.2", "Thmanyah Sans", Tahom
 <span class="guest-step-copy"><strong>اعتذر</strong><span>عند التأخير.</span></span>
 </span>
 <span class="guest-step-face guest-step-back" aria-hidden="true">
-<span class="guest-step-visual">undefined</span>
-<span class="guest-step-back-copy"><span class="guest-step-back-kicker">اعتذار صادق</span><strong>الاعتذار اللطيف يحفظ الود ويعيد الطمأنينة.</strong><span><svg class="guest-step-illustration" viewBox="0 0 220 150" role="img" aria-label="اعتذار صادق">
+<span class="guest-step-visual"><svg class="guest-step-illustration" viewBox="0 0 220 150" role="img" aria-label="اعتذار صادق">
 <path d="M56 48c0-17 14-30 31-30s31 13 31 30-14 30-31 30-31-13-31-30Z" fill="#f0d5a0"/>
 <path d="M57 47c2-22 15-34 32-34 13 0 23 6 29 18-13-4-27 0-39 9-8 6-15 8-22 7Z" fill="#281e2b"/>
 <path d="M44 125c5-23 20-35 43-35s38 12 43 35" fill="#1a9eb1"/><path d="M89 91v30" stroke="#f2c66d" stroke-width="5" stroke-linecap="round"/>
 <path d="M143 44c9-9 24-9 33 0l6 6 6-6c9-9 24-9 33 0 10 11 7 27-2 36l-37 33-37-33c-9-9-12-25-2-36Z" fill="#f2c66d" fill-opacity=".75"/>
-</svg></span></span>
+</svg></span>
+<span class="guest-step-back-copy"><span class="guest-step-back-kicker">اعتذار يحفظ الود</span><strong>نعتذر لك</strong><span>الاعتذار اللطيف يعيد الطمأنينة ويحفظ الود.</span></span>
 </span>
 </span>
 </button><button class="guest-step" type="button" data-guest-step="update" aria-pressed="false" aria-label="أطلع الضيف على مستجدات طلبه.">
@@ -236,12 +236,12 @@ body { font-family: "Maad Thmanyah", "Thmanyah Sans 1.2", "Thmanyah Sans", Tahom
 <span class="guest-step-copy"><strong>أطلع</strong><span>الضيف على مستجدات طلبه.</span></span>
 </span>
 <span class="guest-step-face guest-step-back" aria-hidden="true">
-<span class="guest-step-visual">undefined</span>
-<span class="guest-step-back-copy"><span class="guest-step-back-kicker">خبر مطمئن</span><strong>المعلومة الواضحة تجعل انتظار الضيف أيسر.</strong><span><svg class="guest-step-illustration" viewBox="0 0 220 150" role="img" aria-label="إطلاع الضيف على المستجدات">
+<span class="guest-step-visual"><svg class="guest-step-illustration" viewBox="0 0 220 150" role="img" aria-label="إطلاع الضيف على المستجدات">
 <rect x="47" y="19" width="113" height="113" rx="10" fill="#f7fafc"/><path d="M76 19v-7h55v7" fill="none" stroke="#f2c66d" stroke-width="8" stroke-linecap="round"/>
 <path d="M71 52h64M71 74h47M71 96h66" stroke="#9de8f5" stroke-width="8" stroke-linecap="round"/>
 <circle cx="168" cy="40" r="24" fill="#1a9eb1"/><path d="M168 28v14l9 6" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="168" cy="40" r="34" fill="none" stroke="#ffe08a" stroke-width="4" stroke-dasharray="4 8"/>
-</svg></span></span>
+</svg></span>
+<span class="guest-step-back-copy"><span class="guest-step-back-kicker">معلومة مطمئنة</span><strong>أبقِه مطّلعًا</strong><span>الخبر الواضح يجعل انتظار الضيف أيسر.</span></span>
 </span>
 </span>
 </button><button class="guest-step" type="button" data-guest-step="follow-up" aria-pressed="false" aria-label="تابع حتى يُحلّ طلبه.">
@@ -251,12 +251,12 @@ body { font-family: "Maad Thmanyah", "Thmanyah Sans 1.2", "Thmanyah Sans", Tahom
 <span class="guest-step-copy"><strong>تابع</strong><span>حتى يُحلّ طلبه.</span></span>
 </span>
 <span class="guest-step-face guest-step-back" aria-hidden="true">
-<span class="guest-step-visual">undefined</span>
-<span class="guest-step-back-copy"><span class="guest-step-back-kicker">لا تترك الطلب</span><strong>المتابعة حتى الحل جزء من حسن الخدمة.</strong><span><svg class="guest-step-illustration" viewBox="0 0 220 150" role="img" aria-label="متابعة الطلب حتى الحل">
+<span class="guest-step-visual"><svg class="guest-step-illustration" viewBox="0 0 220 150" role="img" aria-label="متابعة الطلب حتى الحل">
 <path d="M69 53a43 43 0 0 1 76-8" fill="none" stroke="#9de8f5" stroke-width="10" stroke-linecap="round"/><path d="m145 29 4 18-18-2" fill="none" stroke="#9de8f5" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M151 97a43 43 0 0 1-76 8" fill="none" stroke="#f2c66d" stroke-width="10" stroke-linecap="round"/><path d="m75 121-4-18 18 2" fill="none" stroke="#f2c66d" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="m89 75 15 15 31-36" fill="none" stroke="#ffe08a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-</svg></span></span>
+</svg></span>
+<span class="guest-step-back-copy"><span class="guest-step-back-kicker">متابعة مسؤولة</span><strong>لا تترك الطلب</strong><span>المتابعة حتى الحل جزء من حسن الخدمة.</span></span>
 </span>
 </span>
 </button><button class="guest-step" type="button" data-guest-step="privacy" aria-pressed="false" aria-label="احفظ خصوصية الضيف.">
@@ -266,11 +266,11 @@ body { font-family: "Maad Thmanyah", "Thmanyah Sans 1.2", "Thmanyah Sans", Tahom
 <span class="guest-step-copy"><strong>احفظ</strong><span>خصوصية الضيف.</span></span>
 </span>
 <span class="guest-step-face guest-step-back" aria-hidden="true">
-<span class="guest-step-visual">undefined</span>
-<span class="guest-step-back-copy"><span class="guest-step-back-kicker">خصوصية مصونة</span><strong>الثقة تبدأ من حفظ ما يخص الضيف.</strong><span><svg class="guest-step-illustration" viewBox="0 0 220 150" role="img" aria-label="حفظ خصوصية الضيف">
+<span class="guest-step-visual"><svg class="guest-step-illustration" viewBox="0 0 220 150" role="img" aria-label="حفظ خصوصية الضيف">
 <path d="M110 16 169 38v35c0 32-24 54-59 66-35-12-59-34-59-66V38Z" fill="#1a9eb1" fill-opacity=".32" stroke="#9de8f5" stroke-width="5"/>
 <rect x="84" y="68" width="52" height="40" rx="8" fill="#ffe08a"/><path d="M96 68V55c0-9 6-16 14-16s14 7 14 16v13" fill="none" stroke="#ffe08a" stroke-width="9" stroke-linecap="round"/><circle cx="110" cy="87" r="6" fill="#15314c"/>
-</svg></span></span>
+</svg></span>
+<span class="guest-step-back-copy"><span class="guest-step-back-kicker">ثقة مصونة</span><strong>خصوصية الضيف</strong><span>الثقة تبدأ من حفظ ما يخص الضيف.</span></span>
 </span>
 </span>
 </button><button class="guest-step" type="button" data-guest-step="farewell" aria-pressed="false" aria-label="ودّع الضيف بحرارة.">
@@ -280,12 +280,12 @@ body { font-family: "Maad Thmanyah", "Thmanyah Sans 1.2", "Thmanyah Sans", Tahom
 <span class="guest-step-copy"><strong>ودّع</strong><span>الضيف بحرارة.</span></span>
 </span>
 <span class="guest-step-face guest-step-back" aria-hidden="true">
-<span class="guest-step-visual">undefined</span>
-<span class="guest-step-back-copy"><span class="guest-step-back-kicker">وداع دافئ</span><strong>اختم التجربة بابتسامة تليق بضيف الرحمن.</strong><span><svg class="guest-step-illustration" viewBox="0 0 220 150" role="img" aria-label="وداع حار للضيف">
+<span class="guest-step-visual"><svg class="guest-step-illustration" viewBox="0 0 220 150" role="img" aria-label="وداع حار للضيف">
 <path d="M79 118c-9-9-10-23-4-35l18-35c4-8 14-10 20-4 4 4 5 9 3 14l-8 18 25-28c5-6 14-7 20-2 5 5 6 12 2 18l-14 19 12-10c6-5 15-4 20 2s5 13 0 18l-24 28c-12 14-32 17-50 9Z" fill="#f0d5a0"/>
 <path d="m49 43 4 10 11 4-11 4-4 11-4-11-11-4 11-4Z" fill="#ffe08a"/><path d="m174 34 3 8 9 3-9 3-3 9-3-9-9-3 9-3Z" fill="#9de8f5"/>
 <path d="M136 54c9-8 24-8 33 1" fill="none" stroke="#1a9eb1" stroke-width="6" stroke-linecap="round"/>
-</svg></span></span>
+</svg></span>
+<span class="guest-step-back-copy"><span class="guest-step-back-kicker">ختام جميل</span><strong>في أمان الله</strong><span>اختم التجربة بابتسامة تليق بضيف الرحمن.</span></span>
 </span>
 </span>
 </button></div>
