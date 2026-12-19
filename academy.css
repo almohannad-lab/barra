@@ -146,3 +146,37 @@ body{font-family:var(--maad-font)}
   color: var(--maad-blue-dark);
 }
 .maad-archive footer { background: var(--maad-night); }
+
+.maad-contact {
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+  font-style: normal;
+  text-align: right;
+  font-size: .92rem;
+  line-height: 1.55;
+}
+.maad-contact a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.maad-contact a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.maad-footer-content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  justify-content: space-between;
+  gap: 12px 28px;
+  direction: rtl;
+}
+.maad-contact-footer {
+  width: min(1160px, calc(100% - 32px));
+  margin-inline: auto;
+  padding-block: 14px 20px;
+  color: #123763;
+}
+.maad-leadership .maad-contact-footer { color: #f4f7fc; }
+.maad-entry:has(.welcome-cover:not([hidden])) {
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  background: #fff;
+}
+.maad-entry:has(.welcome-cover:not([hidden])) .welcome-cover { min-height: 0; }
